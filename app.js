@@ -144,7 +144,7 @@
     const done = S.days[todayKey()] || 0, doneToday = done >= S.goal, n = streakNow(), days = daysToTest();
     const first = !Object.keys(S.done || {}).length && !Object.keys(S.stats).length;
     let msg;
-    if (first) msg = 'Hi Riley! I’m <b>Professor Oreo</b>. I’ll walk you through every kind of puzzle on the GATE test — one small step at a time. Ready for your first lesson?';
+    if (first) msg = 'Hi there! I’m <b>Professor Oreo</b>. I’ll walk you through every kind of puzzle on the GATE test — one small step at a time. Ready for your first lesson?';
     else if (allDone) msg = 'You finished the whole path! 🎓 Now we keep your skills sharp: each <b>Daily Review</b> mixes puzzles, with extra practice on your trickiest ones.';
     else if (cur.kind === 'cp') msg = `You finished every <b>${CAT[cur.cat].name}</b> lesson! Let’s do a quick checkpoint to lock it in.`;
     else if (cur.kind === 'test') msg = `You’ve learned every kind of puzzle! Time to try a <b>${cur.name}</b> — just like the real thing.`;
@@ -181,14 +181,14 @@
         }).join('')}
       </div>
       <div class="home-links"><button class="link" data-tests>📝 Practice tests</button><button class="link" data-tips>💡 Test tips</button><button class="link" data-settings>⚙️ Settings</button></div>
-      <p class="fine">Original practice puzzles written for Riley by Professor Oreo. Not affiliated with Pearson or the official OLSAT.</p>`;
+      <p class="fine">Original practice puzzles by Professor Oreo. Not affiliated with Pearson or the official OLSAT.</p>`;
     window.scrollTo(0, 0);
     startKeyed(screen.querySelector('.keyed.home'), { once: true, holdAt: 9.5, skipDance: homeDanced });
     homeDanced = true;
   }
   let homeDanced = false; // Oreo dances on the first home visit each session, then holds a pose (tap to dance again)
   function countdownLine(d) {
-    if (d < 0) return '<span class="cd-num">🏁</span><span class="cd-txt"><b>Test day is done!</b><small>So proud of you, Riley.</small></span>';
+    if (d < 0) return '<span class="cd-num">🏁</span><span class="cd-txt"><b>Test day is done!</b><small>So proud of you!</small></span>';
     if (d === 0) return '<span class="cd-num">🎉</span><span class="cd-txt"><b>Today is GATE test day!</b><small>2:45 PM · You’ve got this!</small></span>';
     if (d === 1) return '<span class="cd-num">1</span><span class="cd-txt"><b>Your GATE test is TOMORROW!</b><small>Get a good night’s sleep 😴</small></span>';
     const weeks = Math.floor(d / 7);
